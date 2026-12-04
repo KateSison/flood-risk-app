@@ -1,14 +1,3 @@
----
-title: Barangay Flood Risk Predictor
-emoji: 🌊
-colorFrom: blue
-colorTo: indigo
-sdk: streamlit
-app_file: app.py
-python_version: "3.12"
-pinned: false
----
-
 # 🌊 Barangay Flood Risk Predictor (CS 105 Final Project)
 
 Predicts a barangay's flood risk level (**Low / Moderate / High / Severe**) from terrain, rainfall,
