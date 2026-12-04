@@ -1,4 +1,4 @@
-# 🌊 Barangay Flood Risk Predictor (CS 105 Final Project)
+Barangay Flood Risk Predictor
 
 Predicts a barangay's flood risk level (**Low / Moderate / High / Severe**) from terrain, rainfall,
 drainage, soil and flood-history features. Built with scikit-learn and Streamlit.
