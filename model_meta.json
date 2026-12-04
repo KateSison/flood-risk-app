@@ -1,0 +1,118 @@
+{
+  "model_name": "Logistic Regression (baseline)",
+  "classes": [
+    "Low",
+    "Moderate",
+    "High",
+    "Severe"
+  ],
+  "sklearn_version": "1.9.1",
+  "test_metrics": {
+    "accuracy": 0.6361111111111111,
+    "macro_f1": 0.5743242467912832,
+    "macro_roc_auc": 0.8612787855520156,
+    "per_class": {
+      "Low": {
+        "precision": 0.8322981366459627,
+        "recall": 0.8271604938271605,
+        "f1": 0.8297213622291022
+      },
+      "Moderate": {
+        "precision": 0.5393258426966292,
+        "recall": 0.4444444444444444,
+        "f1": 0.4873096446700508
+      },
+      "High": {
+        "precision": 0.4,
+        "recall": 0.4262295081967213,
+        "f1": 0.4126984126984127
+      },
+      "Severe": {
+        "precision": 0.4666666666666667,
+        "recall": 0.7241379310344828,
+        "f1": 0.5675675675675675
+      }
+    }
+  },
+  "cv_results": {
+    "Logistic Regression (baseline)": 0.6061,
+    "Gradient Boosting": 0.5793,
+    "Stacking (hybrid)": 0.5769,
+    "Random Forest": 0.5503,
+    "kNN": 0.4936,
+    "Decision Tree (baseline)": 0.4817
+  },
+  "n_train": 1440,
+  "n_test": 360,
+  "feature_ranges": {
+    "elevation_m": [
+      0.7,
+      114.3,
+      19.5
+    ],
+    "dist_to_river_m": [
+      20.0,
+      6000.0,
+      905.0
+    ],
+    "dist_to_coast_m": [
+      50.0,
+      22080.0,
+      2905.0
+    ],
+    "rainfall_24h_mm": [
+      8.0,
+      450.0,
+      104.0
+    ],
+    "impervious_surface_ratio": [
+      0.0,
+      0.96,
+      0.39
+    ],
+    "population_density": [
+      50.0,
+      40000.0,
+      1884.5
+    ],
+    "slope_deg": [
+      0.0,
+      32.2,
+      3.5
+    ],
+    "high_tide_during_rain": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "past_flood_events_5yr": [
+      0.0,
+      7.0,
+      1.0
+    ]
+  },
+  "reference_medians": {
+    "elevation_m": 19.5,
+    "dist_to_river_m": 905.0,
+    "dist_to_coast_m": 2905.0,
+    "rainfall_24h_mm": 104.0,
+    "impervious_surface_ratio": 0.39,
+    "population_density": 1884.5,
+    "slope_deg": 3.5,
+    "high_tide_during_rain": 0.0,
+    "past_flood_events_5yr": 1.0
+  },
+  "importance": {
+    "population_density": -0.016390837036382718,
+    "dist_to_coast_m": 0.006167172170751867,
+    "slope_deg": 0.015240693290704824,
+    "impervious_surface_ratio": 0.01946658480891006,
+    "high_tide_during_rain": 0.028251965373180532,
+    "soil_type": 0.040363558652956696,
+    "dist_to_river_m": 0.06075218782838441,
+    "drainage_condition": 0.07604832677332962,
+    "past_flood_events_5yr": 0.07641850856379233,
+    "elevation_m": 0.09071081695656184,
+    "rainfall_24h_mm": 0.14569091452707808
+  }
+}
