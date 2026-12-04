@@ -118,23 +118,85 @@ def predict_one(model, values):
     return ORDER[idx], proba, X
 
 
+def _logit(p):
+    p = min(max(float(p), 1e-4), 1 - 1e-4)
+    return float(np.log(p / (1 - p)))
+
+
 def explain(model, X_row, ref, top_k=5):
-    """Occlusion explanation: replace each feature by its typical value and see how the
-    probability of the predicted class changes. Positive = pushes toward the prediction."""
+    """Occlusion explanation on the log-odds scale. Each feature is replaced by a typical value
+    (median / most common) and we see how much the log-odds of the predicted level drops.
+    effect > 0 means the feature pushes toward the predicted level. 'share' is the feature's
+    portion (%) of the total influence, so it stays meaningful even when the model is very sure."""
     base = model.predict_proba(X_row)[0]
     pred = int(np.argmax(base))
     rows = []
     for col in X_row.columns:
         alt = X_row.copy()
         if pd.api.types.is_numeric_dtype(ref[col]):
-            alt[col] = ref[col].median()
+            typical = float(ref[col].median())
         else:
-            alt[col] = ref[col].mode().iloc[0]
-        effect = float(base[pred] - model.predict_proba(alt)[0][pred])
-        rows.append({"feature": NICE.get(col, col), "your_value": X_row[col].iloc[0], "effect": effect})
+            typical = ref[col].mode().iloc[0]
+        alt[col] = typical
+        effect = _logit(base[pred]) - _logit(model.predict_proba(alt)[0][pred])
+        rows.append({"column": col, "feature": NICE.get(col, col), "your_value": X_row[col].iloc[0],
+                     "typical": typical, "effect": effect})
     df = pd.DataFrame(rows)
+    total = df["effect"].abs().sum()
+    df["share"] = (df["effect"].abs() / total * 100) if total > 0 else 0.0
     df = df.reindex(df["effect"].abs().sort_values(ascending=False).index).head(top_k)
     return df.reset_index(drop=True), ORDER[pred]
+
+
+LEVEL_COLORS = {"Low": "#2e9e5b", "Moderate": "#d99a00", "High": "#ec6a1f", "Severe": "#c62828"}
+
+PRESETS = {
+    "🟢 Safe hillside": dict(elevation_m=60.0, dist_to_river_m=3000.0, dist_to_coast_m=8000.0,
+                            rainfall_24h_mm=40.0, impervious_surface_ratio=0.20, population_density=800.0,
+                            slope_deg=12.0, past_flood_events_5yr=0, drainage_condition="Good",
+                            soil_type="Sandy", high_tide_during_rain=False),
+    "🟡 Moderately exposed": dict(elevation_m=14.0, dist_to_river_m=600.0, dist_to_coast_m=2905.0,
+                                 rainfall_24h_mm=120.0, impervious_surface_ratio=0.39, population_density=1885.0,
+                                 slope_deg=3.5, past_flood_events_5yr=1, drainage_condition="Fair",
+                                 soil_type="Loam", high_tide_during_rain=False),
+    "🟠 Low-lying near river": dict(elevation_m=8.0, dist_to_river_m=250.0, dist_to_coast_m=3000.0,
+                                   rainfall_24h_mm=150.0, impervious_surface_ratio=0.50, population_density=3500.0,
+                                   slope_deg=1.5, past_flood_events_5yr=2, drainage_condition="Fair",
+                                   soil_type="Loam", high_tide_during_rain=False),
+    "🔴 Typhoon + high tide": dict(elevation_m=3.0, dist_to_river_m=100.0, dist_to_coast_m=500.0,
+                                  rainfall_24h_mm=320.0, impervious_surface_ratio=0.60, population_density=6000.0,
+                                  slope_deg=0.8, past_flood_events_5yr=4, drainage_condition="Poor",
+                                  soil_type="Clay", high_tide_during_rain=True),
+}
+
+
+def fmt_pct(p):
+    p = float(p)
+    if p >= 0.995:
+        return ">99%"
+    if p < 0.005:
+        return "<1%"
+    return f"{p:.0%}"
+
+
+def confidence_word(p):
+    p = float(p)
+    if p >= 0.85:
+        return "Very confident"
+    if p >= 0.65:
+        return "Fairly confident"
+    if p >= 0.45:
+        return "Moderately sure"
+    return "Uncertain (close call)"
+
+
+def fmt_value(v):
+    if isinstance(v, str):
+        return v
+    try:
+        return f"{float(v):,.2f}".rstrip("0").rstrip(".")
+    except (TypeError, ValueError):
+        return str(v)
 
 
 def validate_batch(df):

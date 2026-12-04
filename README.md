@@ -1,4 +1,4 @@
-Barangay Flood Risk Predictor
+# 🌊 Barangay Flood Risk Predictor (CS 105 Final Project)
 
 Predicts a barangay's flood risk level (**Low / Moderate / High / Severe**) from terrain, rainfall,
 drainage, soil and flood-history features. Built with scikit-learn and Streamlit.
@@ -7,10 +7,13 @@ drainage, soil and flood-history features. Built with scikit-learn and Streamlit
 > Not for real academic, agricultural, disaster, financial, or medical decisions.
 
 ## Features
-- Input form with validation (required fields, data types, ranges) and plain-language results with confidence
-- Top contributing factors for each prediction
+- One-click example barangays (Low / Moderate / High / Severe) and a grouped input form with validation (required fields, data types, ranges)
+- Plain-language result with a risk meter, confidence wording and probability for every level
+- "Why this prediction?" panel: top 5 contributing factors compared with a typical barangay
 - Batch prediction from a CSV file (with template)
-- "About the Model" page: algorithm, dataset, test metrics, comparison, feature importance, limitations
+- "About the Model" page: algorithm, dataset, test metrics, confusion matrix, model comparison, feature importance, limitations
+
+**Live app:** _(paste your streamlit.app link here)_
 
 ## Files
 | File | Purpose |

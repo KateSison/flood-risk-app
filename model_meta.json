@@ -42,6 +42,54 @@
     "kNN": 0.4936,
     "Decision Tree (baseline)": 0.4817
   },
+  "confusion_matrix": [
+    [
+      134,
+      24,
+      4,
+      0
+    ],
+    [
+      26,
+      48,
+      27,
+      7
+    ],
+    [
+      1,
+      17,
+      26,
+      17
+    ],
+    [
+      0,
+      0,
+      8,
+      21
+    ]
+  ],
+  "experiments": {
+    "Logistic Regression (current, balanced)": [
+      0.6135191166080801,
+      0.032686713248249816
+    ],
+    "Logistic Regression (no class weight)": [
+      0.6035891413929412,
+      0.04059754243986957
+    ],
+    "Logistic Regression (C=10)": [
+      0.6116316039299382,
+      0.027946634912618836
+    ],
+    "Ordinal logistic (Frank & Hall)": [
+      0.6188475740331773,
+      0.04033379655309547
+    ],
+    "SVM (RBF)": [
+      0.6026738993529801,
+      0.03556529876095243
+    ]
+  },
   "n_train": 1440,
   "n_test": 360,
   "feature_ranges": {
