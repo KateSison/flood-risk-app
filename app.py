@@ -144,6 +144,7 @@ def show_result(level, proba, X_row):
     st.markdown("#### Why this result?")
     try:
         exp, _ = P.explain(model, X_row, ref)
+        scale = max(1.0, float(exp["effect"].abs().max()))
         html = ""
         for r in exp.itertuples():
             up = r.effect > 0
@@ -153,10 +154,10 @@ def show_result(level, proba, X_row):
             html += (f'<div class="xrow"><div class="xhead"><span><b>{r.feature}</b>: {P.fmt_value(r.your_value)} '
                      f'<span class="xsub">(typical: {P.fmt_value(r.typical)})</span></span>'
                      f'<span style="color:{c}">{arrow} {word}</span></div>'
-                     f'<div class="ptrack"><div class="pfill" style="width:{max(r.share, 1):.0f}%;background:{c}"></div>'
+                     f'<div class="ptrack"><div class="pfill" style="width:{max(abs(r.effect) / scale * 100, 2):.0f}%;background:{c}"></div>'
                      f'</div></div>')
         st.markdown(html, unsafe_allow_html=True)
-        st.caption("Compared with a typical barangay.")
+        st.caption("Longer bar = bigger influence compared with a typical barangay. Short bars mean the input is close to typical.")
     except Exception:
         log.exception("Explanation failed")
         st.caption("An explanation is not available for this input.")
