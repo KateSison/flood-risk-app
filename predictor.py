@@ -151,23 +151,34 @@ def explain(model, X_row, ref, top_k=5):
 LEVEL_COLORS = {"Low": "#2e9e5b", "Moderate": "#d99a00", "High": "#ec6a1f", "Severe": "#c62828"}
 
 PRESETS = {
-    "🟢 Safe hillside": dict(elevation_m=60.0, dist_to_river_m=3000.0, dist_to_coast_m=8000.0,
+    "Safe hillside": dict(elevation_m=60.0, dist_to_river_m=3000.0, dist_to_coast_m=8000.0,
                             rainfall_24h_mm=40.0, impervious_surface_ratio=0.20, population_density=800.0,
                             slope_deg=12.0, past_flood_events_5yr=0, drainage_condition="Good",
                             soil_type="Sandy", high_tide_during_rain=False),
-    "🟡 Moderately exposed": dict(elevation_m=14.0, dist_to_river_m=600.0, dist_to_coast_m=2905.0,
+    "Moderately exposed": dict(elevation_m=14.0, dist_to_river_m=600.0, dist_to_coast_m=2905.0,
                                  rainfall_24h_mm=120.0, impervious_surface_ratio=0.39, population_density=1885.0,
                                  slope_deg=3.5, past_flood_events_5yr=1, drainage_condition="Fair",
                                  soil_type="Loam", high_tide_during_rain=False),
-    "🟠 Low-lying near river": dict(elevation_m=8.0, dist_to_river_m=250.0, dist_to_coast_m=3000.0,
+    "Low-lying near river": dict(elevation_m=8.0, dist_to_river_m=250.0, dist_to_coast_m=3000.0,
                                    rainfall_24h_mm=150.0, impervious_surface_ratio=0.50, population_density=3500.0,
                                    slope_deg=1.5, past_flood_events_5yr=2, drainage_condition="Fair",
                                    soil_type="Loam", high_tide_during_rain=False),
-    "🔴 Typhoon + high tide": dict(elevation_m=3.0, dist_to_river_m=100.0, dist_to_coast_m=500.0,
+    "Typhoon + high tide": dict(elevation_m=3.0, dist_to_river_m=100.0, dist_to_coast_m=500.0,
                                   rainfall_24h_mm=320.0, impervious_surface_ratio=0.60, population_density=6000.0,
                                   slope_deg=0.8, past_flood_events_5yr=4, drainage_condition="Poor",
                                   soil_type="Clay", high_tide_during_rain=True),
 }
+
+
+def rainfall_curve(model, values, lo=0, hi=400, n=21):
+    """Predicted probability of each level as rainfall varies, other inputs fixed."""
+    X = pd.concat([to_frame(values)] * n, ignore_index=True)
+    X["rainfall_24h_mm"] = np.linspace(lo, hi, n)
+    proba = model.predict_proba(X)
+    out = pd.DataFrame(proba, columns=ORDER)
+    out.index = [int(r) for r in X["rainfall_24h_mm"]]
+    out.index.name = "Rainfall (mm)"
+    return out
 
 
 def fmt_pct(p):
