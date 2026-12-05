@@ -1,4 +1,4 @@
-# Barangay Flood Risk Predictor (CS 105 Final Project)
+# Barangay Flood Risk Predictor 
 
 A machine learning web app that predicts a barangay's flood risk level (**Low, Moderate, High or Severe**) from terrain, rainfall, drainage, soil and flood-history features.
 
