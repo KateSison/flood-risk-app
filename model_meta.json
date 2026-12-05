@@ -36,9 +36,9 @@
   },
   "cv_results": {
     "Logistic Regression (baseline)": 0.6061,
-    "Gradient Boosting": 0.5793,
-    "Stacking (hybrid)": 0.5769,
-    "Random Forest": 0.5503,
+    "Gradient Boosting": 0.5784,
+    "Stacking (hybrid)": 0.5771,
+    "Random Forest": 0.5593,
     "kNN": 0.4936,
     "Decision Tree (baseline)": 0.4817
   },
